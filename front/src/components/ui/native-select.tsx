@@ -15,7 +15,7 @@ function NativeSelect({
   return (
     <div
       className={cn(
-        "relative w-full [color-scheme:dark]",
+        "relative w-full [color-scheme:dark] px-0!",
         size === "sm" ? "h-8 sm:h-9" : "h-10",
         className,
       )}

@@ -126,6 +126,7 @@ export function NovaAula({ children, pathUrl, titleLegend }: NovaAulaProps) {
                           >
                             Nome da aula
                           </FieldLabel>
+
                           <Input
                             id="nome-aula"
                             value={nomeAula}
@@ -142,6 +143,7 @@ export function NovaAula({ children, pathUrl, titleLegend }: NovaAulaProps) {
                           >
                             Dia da semana
                           </FieldLabel>
+
                           <NativeSelect
                             id="dia-semana"
                             value={diaSemana}
@@ -151,18 +153,23 @@ export function NovaAula({ children, pathUrl, titleLegend }: NovaAulaProps) {
                             <NativeSelectOption value="Segunda-feira">
                               Segunda-feira
                             </NativeSelectOption>
+
                             <NativeSelectOption value="Terça-feira">
                               Terça-feira
                             </NativeSelectOption>
+
                             <NativeSelectOption value="Quarta-feira">
                               Quarta-feira
                             </NativeSelectOption>
+
                             <NativeSelectOption value="Quinta-feira">
                               Quinta-feira
                             </NativeSelectOption>
+
                             <NativeSelectOption value="Sexta-feira">
                               Sexta-feira
                             </NativeSelectOption>
+
                             <NativeSelectOption value="Sábado">
                               Sábado
                             </NativeSelectOption>

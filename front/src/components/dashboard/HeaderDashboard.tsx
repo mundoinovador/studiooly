@@ -7,10 +7,10 @@ import type {
   ReactNode,
   ReactPortal,
 } from "react";
-import { NovaAula } from "../utils/NovaAula.tsx";
-import { RecuperarSenha } from "@components/utils/RecuperarSenha.tsx";
-import { NovoUsuario } from "@components/utils/NovoUsuario.tsx";
-import { CategoriasOrigem } from "@components/utils/CategoriasOrigem.tsx";
+import { NovaAula } from "./adm/desktop/NovaAula.tsx";
+import { RecuperarSenha } from "@/components/dashboard/adm/desktop/RecuperarSenha.tsx";
+import { NovoUsuario } from "@/components/dashboard/adm/desktop/NovoUsuario.tsx";
+import { CategoriasOrigem } from "@/components/dashboard/adm/desktop/CategoriasOrigem.tsx";
 
 type HeaderItem = {
   btn: boolean;

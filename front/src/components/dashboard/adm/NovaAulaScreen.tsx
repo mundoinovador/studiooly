@@ -4,7 +4,10 @@ import { Field, FieldGroup, FieldLabel, FieldSet } from "@components/ui/field";
 import { Input } from "@components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@components/ui/native-select";
 import { Slider } from "@components/ui/slider";
-import { DataTable, type Payment } from "@components/utils/DataTable.tsx";
+import {
+  DataTable,
+  type Payment,
+} from "@/components/dashboard/adm/desktop/DataTable";
 
 type NovaAulaScreenProps = {
   pathUrl?: string;
@@ -93,14 +96,14 @@ export function NovaAulaScreen({
   }
 
   return (
-    <section className="w-full max-[500px]:w-full max-[500px]:max-w-none sm:max-w-[90vw] md:max-w-[85vw] my-4 sm:my-6 lg:my-10 lg:mb-20 min-h-[40vh] flex flex-col justify-between bg-[var(--background-page)]">
+    <section className="w-full max-[500px]:w-full max-[500px]:max-w-none sm:max-w-[90vw] md:max-w-[85vw] my-4 sm:my-6 lg:my-10 lg:mb-20 min-h-[40vh] flex flex-col justify-between bg-(--background-page)">
       <div className="flex flex-col px-2 sm:px-4 md:px-8 py-4 sm:py-6 gap-3 sm:gap-4">
         <div className="flex flex-col min-w-0">
           <h1 className="text-left font-bold text-sm sm:text-base md:text-lg lg:text-2xl">
             {titleLegend ?? "Criar nova aula"}
           </h1>
 
-          <p className="text-left text-[var(--text-desc)] text-xs sm:text-sm mb-3 sm:mb-6 max-w-full max-[900px]:max-w-full md:max-w-[65%]">
+          <p className="text-left text-(--text-desc) text-xs sm:text-sm mb-3 sm:mb-6 max-w-full max-[900px]:max-w-full md:max-w-[65%]">
             Preencha os campos, os alunos receberam as aulas de acordo com a sua
             categoria, para editar, remover ou até criar novas categorias acesse{" "}
             <a href={pathUrl ?? "/dashboard/categoria"} className="font-bold">
@@ -136,7 +139,7 @@ export function NovaAulaScreen({
                         />
                       </Field>
 
-                      <Field className="gap-1.5 sm:gap-2">
+                      <Field className="gap-1.5 sm:gap-2 w-full">
                         <FieldLabel
                           htmlFor="dia-semana"
                           className="text-xs sm:text-sm"
@@ -147,7 +150,7 @@ export function NovaAulaScreen({
                           id="dia-semana"
                           value={diaSemana}
                           onChange={(e) => setDiaSemana(e.target.value)}
-                          className="w-full h-8 sm:h-9 px-2.5 sm:px-3 text-xs sm:text-sm"
+                          className="w-full h-8 sm:h-9 px-2.5 sm:px-3 text-xs sm:text-sm max-w-auto! m-0!"
                         >
                           <NativeSelectOption value="Segunda-feira">
                             Segunda-feira
