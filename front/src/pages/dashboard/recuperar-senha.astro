@@ -1,0 +1,13 @@
+---
+import Layout from "@layouts/Layout.astro";
+import HeaderDashboard from "@components/dashboard/HeaderDashboard.tsx";
+import RecuperarSenhaScreen from "@/components/dashboard/adm/RecuperarSenhaScreen";
+---
+
+<Layout>
+  <HeaderDashboard client:load />
+
+  <div class="flex justify-center w-full max-[500px]:px-0">
+    <RecuperarSenhaScreen client:load />
+  </div>
+</Layout>

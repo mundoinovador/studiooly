@@ -1,0 +1,13 @@
+---
+import Layout from "@layouts/Layout.astro";
+import HeaderDashboard from "@components/dashboard/HeaderDashboard.tsx";
+import NovoUsuarioScreen from "@/components/dashboard/adm/NovoUsuarioScreen";
+---
+
+<Layout>
+  <HeaderDashboard client:load />
+
+  <div class="flex justify-center">
+    <NovoUsuarioScreen client:load />
+  </div>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Acesso from "@components/auth/Acesso.tsx"
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+	<main class="main-auth">
+		<img src="/logo.png" alt="Atleta lanranja abstrato em forma de logo" class="
+            w-30
+        ">
+		
+		<h2 class="titulo-auth">Bem-vindo(a)</h2>
+		<p class="paragrafo-auth">Digite seu acesso da catraca para poder continuar</p>
+		
+		<Acesso client:load />
+	</main>
+</Layout>

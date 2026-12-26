@@ -1,0 +1,13 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Dashboard from "@components/dashboard/Dashboard.tsx";
+import HeaderDashboard from "@components/dashboard/HeaderDashboard.tsx"
+---
+
+<Layout>
+    <HeaderDashboard client:load />
+
+    <div class="flex justify-center">
+        <Dashboard client:load />
+    </div>
+</Layout>

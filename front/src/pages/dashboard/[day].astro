@@ -1,0 +1,15 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Dashboard from "@components/dashboard/Dashboard.tsx";
+import HeaderDashboard from "@components/dashboard/HeaderDashboard.tsx"
+
+const {day} = Astro.params
+---
+
+<Layout>
+    <HeaderDashboard client:load />
+
+    <div class="flex justify-center">
+        <Dashboard daySelect={day} client:load />
+    </div>
+</Layout>

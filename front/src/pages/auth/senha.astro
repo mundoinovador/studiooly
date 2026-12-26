@@ -1,0 +1,28 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Senha from '@/components/auth/Senha';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+	<main class="main-auth">
+        <img src="/logo.png" alt="Atleta lanranja abstrato em forma de logo" class="
+            w-30
+        ">
+		<h2 class="titulo-auth" id="titulo-auth-senha"></h2>
+		<p class="paragrafo-auth">Digite sua senha para poder continuar</p>
+		
+		<Senha client:idle />
+	</main>
+</Layout>
+
+<script>
+    const acesso = localStorage.getItem("acesso")
+    const titulo = document.getElementById("titulo-auth-senha")
+
+    if (titulo) {
+        titulo.innerHTML = "Olá #"+acesso+", digite sua senha"
+    }
+</script>
