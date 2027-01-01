@@ -50,6 +50,7 @@ export function NovaAula({ children, pathUrl, titleLegend }: NovaAulaProps) {
     setLoading(true);
     try {
       const result = await getData();
+
       setData(result);
       setLoaded(true);
     } catch (error) {

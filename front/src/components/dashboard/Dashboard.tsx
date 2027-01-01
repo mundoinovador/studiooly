@@ -24,13 +24,14 @@ function Dashboard({ daySelect }: { daySelect?: string }): ReactNode {
 
       <div className="flex flex-col lg:w-[50vw] lg:border-l lg:border-l-[var(--border-color-power)]">
         <h2 className="font-bold text-lg lg:text-2xl mb-4 z-[10] border-b border-b-8 border-b-[var(--bg-button-dark)] px-10 pb-6">
-          Horários disponiveis <br />
+          Horarios disponiveis <br />
           <span className="font-normal text-[1rem]">
             {daySelect
               ? "para: # " + daySelect[0].toUpperCase() + daySelect.slice(1)
               : ""}
           </span>
         </h2>
+
         <span className="w-full h-[0.6px] bg-[var(--border-input-light)] mb-2"></span>
         <span className="w-full h-[0.6px] bg-[var(--bg-button-dark)] md:mb-4"></span>
 

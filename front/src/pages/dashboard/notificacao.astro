@@ -1,0 +1,11 @@
+---
+import HeaderDashboard from "@/components/dashboard/HeaderDashboard";
+import NotificacaoScreen from "@/components/dashboard/adm/Notificacao/NotificacaoScreen";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout>
+    <HeaderDashboard client:load />
+
+    <NotificacaoScreen client:load />
+</Layout>

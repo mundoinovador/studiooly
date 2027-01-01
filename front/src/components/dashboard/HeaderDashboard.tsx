@@ -55,6 +55,12 @@ function HeaderDashboard(): ReactNode {
 
     adm: [
       {
+        btn: false,
+        nome: "Home",
+        link: "/dashboard",
+        blank: false,
+      },
+      {
         btn: true,
         nome: "Nova aula",
         link: "/dashboard/nova-aula",
@@ -81,7 +87,7 @@ function HeaderDashboard(): ReactNode {
       {
         btn: false,
         nome: "Notificação",
-        link: "#",
+        link: "/dashboard/notificacao",
         blank: false,
       },
     ],

@@ -125,7 +125,7 @@ body {
 }
 
 .button-horario-dashboard {
-  @apply lg:font-semibold p-4 w-50 text-center text-sm border border-[var(--border-input-light)] text-[var(--border-input-light)] rounded transition-colors duration-300 hover:bg-[var(--bg-button-dark)] hover:font-medium hover:text-[var(--text-dark)]! hover:border-[var(--bg-button-dark)] cursor-pointer;
+  @apply lg:font-semibold p-4 w-50 text-center text-sm border border-(--border-input-light) text-(--border-input-light) rounded transition-colors duration-300 hover:bg-(--bg-button-dark) hover:font-medium hover:text-(--text-dark)! hover:border-(--bg-button-dark) cursor-pointer;
 }
 
 @theme inline {
