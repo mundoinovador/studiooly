@@ -247,91 +247,93 @@ export default function NotificacaoScreen(): ReactNode {
   }
 
   return (
-    <div className="p-8 flex w-full h-screen gap-4">
-      <div className="relative w-full border rounded-lg overflow-auto">
-        <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-          <h2 className="text-lg text-gray-300!">Propriedades</h2>
+    <div className="p-8 flex w-full h-screen justify-center">
+      <div className="flex gap-4 max-w-332">
+        <div className="relative w-full border rounded-lg overflow-auto">
+          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
+            <h2 className="text-lg text-gray-300!">Propriedades</h2>
+          </div>
+
+          {propriedadesScreen()}
         </div>
 
-        {propriedadesScreen()}
-      </div>
+        <div className="relative overflow-y-auto w-full border rounded-lg">
+          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
+            <h2 className="text-lg text-gray-300!">Histórico</h2>
 
-      <div className="relative overflow-y-auto w-[100%] border rounded-lg">
-        <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-          <h2 className="text-lg text-gray-300!">Histórico</h2>
+            {/* Header do histórico */}
+            <div
+              className="notify-opt flex flex-col sm:flex-row max-[900px]:flex-col gap-2! sm:gap-4 w-full"
+              style={
+                checkNotifySelected()[0]
+                  ? { display: "flex" }
+                  : { display: "none" }
+              }
+            >
+              {checkNotifySelected().length <= 1 ? (
+                <button
+                  className="button-dia-dashboard-check max-[900px]:w-full! p-2.5! text-xs!"
+                  onClick={editarHandler}
+                >
+                  Editar
+                </button>
+              ) : (
+                <></>
+              )}
 
-          {/* Header do histórico */}
-          <div
-            className="notify-opt flex flex-col sm:flex-row max-[900px]:flex-col gap-2! sm:gap-4 w-full"
-            style={
-              checkNotifySelected()[0]
-                ? { display: "flex" }
-                : { display: "none" }
-            }
-          >
-            {checkNotifySelected().length <= 1 ? (
               <button
-                className="button-dia-dashboard-check max-[900px]:w-full! p-2.5! text-xs!"
-                onClick={editarHandler}
+                className="button-horario-dashboard max-[900px]:w-full! hover:bg-(--bg-button-dark)! border-(--bg-button-dark)! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
+                onClick={dispararHandler}
               >
-                Editar
+                Disparar
               </button>
-            ) : (
-              <></>
-            )}
 
-            <button
-              className="button-horario-dashboard max-[900px]:w-full! hover:bg-(--bg-button-dark)! border-(--bg-button-dark)! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
-              onClick={dispararHandler}
-            >
-              Disparar
-            </button>
+              <button
+                className="button-horario-dashboard max-[900px]:w-full! hover:font-semibold! hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
+                onClick={excluirHandler}
+              >
+                Excluir
+              </button>
+            </div>
+          </div>
 
-            <button
-              className="button-horario-dashboard max-[900px]:w-full! hover:font-semibold! hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
-              onClick={excluirHandler}
-            >
-              Excluir
-            </button>
+          <div className="flex flex-col gap-4 p-8 py-0">
+            {notifyListHistory.map((item, index) => (
+              <div
+                key={index}
+                onClick={() => {
+                  selectNotifyHistory(index);
+                  setTituloDigitado("");
+                  setConteudoDigitado("");
+                  setPropriedadesNotificacao("");
+                }}
+              >
+                <CardNotificacao
+                  titulo={item.titulo}
+                  descricao={item.descricao}
+                  itemSelecionado={item.selecionado}
+                />
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 p-8 py-0">
-          {notifyListHistory.map((item, index) => (
-            <div
-              key={index}
-              onClick={() => {
-                selectNotifyHistory(index);
-                setTituloDigitado("");
-                setConteudoDigitado("");
-                setPropriedadesNotificacao("");
-              }}
-            >
-              <CardNotificacao
-                titulo={item.titulo}
-                descricao={item.descricao}
-                itemSelecionado={item.selecionado}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+        <div className="relative w-full border rounded-lg overflow-auto">
+          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
+            <h2 className="text-lg text-gray-300!">Recebidas</h2>
+          </div>
 
-      <div className="relative w-full border rounded-lg overflow-auto">
-        <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-          <h2 className="text-lg text-gray-300!">Recebidas</h2>
-        </div>
-
-        <div className="flex flex-col gap-4 p-8 py-0">
-          {notifyList.map((item, index) => (
-            <div key={index} onClick={() => selectNotify(index)}>
-              <CardNotificacao
-                titulo={item.titulo}
-                descricao={item.descricao}
-                itemSelecionado={item.selecionado}
-              />
-            </div>
-          ))}
+          <div className="flex flex-col gap-4 p-8 py-0">
+            {notifyList.map((item, index) => (
+              <div key={index} onClick={() => selectNotify(index)}>
+                <CardNotificacao
+                  titulo={item.titulo}
+                  descricao={item.descricao}
+                  itemSelecionado={item.selecionado}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
