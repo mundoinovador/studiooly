@@ -119,8 +119,7 @@ body {
 }
 
 .button-dia-dashboard-check {
-  @apply lg:font-bold w-50 p-4 text-center text-sm border  rounded transition-colors duration-300 bg-[var(--border-input-light)]! border-[var(--border-input-light)]! text-[var(--text-dark)]! font-semibold! cursor-pointer
-  
+  @apply w-full min-[640px]:w-auto min-[640px]:min-w-[200px] p-4 sm:p-4 text-center text-sm border rounded transition-colors duration-300 bg-[var(--border-input-light)]! border-[var(--border-input-light)]! text-[var(--text-dark)]! font-semibold! lg:font-bold! cursor-pointer
   hover:bg-transparent! hover:border-[var(--border-input-light)]! hover:text-[var(--border-input-light)]! md:hover:font-semibold!;
 }
 

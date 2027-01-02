@@ -462,7 +462,7 @@ export function NovoUsuario({
                 Gerencie os usuários e permissões. As origens dos alunos e
                 categorias são configuradas em{" "}
                 <a
-                  href={pathUrl ?? "/dashboard/categoria"}
+                  href={pathUrl ?? "/dashboard/adm/categoria"}
                   className="font-bold"
                 >
                   Categoria e Origem

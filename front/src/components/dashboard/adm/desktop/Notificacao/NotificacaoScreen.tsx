@@ -98,209 +98,159 @@ export default function NotificacaoScreen(): ReactNode {
     }
   };
 
+  function renderFormNotificacao(labelSubmit: string) {
+    return (
+      <form className="flex flex-col gap-4 px-4 sm:px-6 lg:px-8 pb-6 text-sm! min-w-0">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="titulo-notificacao" className="text-xs sm:text-sm">
+            Titulo da notificação
+          </label>
+          <Input
+            placeholder="Escreva o titulo"
+            id="titulo-notificacao"
+            value={tituloDigitado}
+            onChange={(e) => setTituloDigitado(e.target.value)}
+            className="w-full text-xs sm:text-sm"
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="conteudo-notificacao" className="text-xs sm:text-sm">
+            Conteúdo da notificação
+          </label>
+          <Input
+            required
+            placeholder="Escreva o conteúdo"
+            id="conteudo-notificacao"
+            value={conteudoDigitado}
+            onChange={(e) => setConteudoDigitado(e.target.value)}
+            className="w-full text-xs sm:text-sm"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2 mb-2 sm:mb-4">
+          <label htmlFor="permissao-usuario" className="text-xs sm:text-sm">
+            Perfil do disparo
+          </label>
+          <NativeSelect
+            id="permissao-usuario"
+            className="w-full h-8 sm:h-9 px-2.5 sm:px-3 text-xs sm:text-sm"
+            value={perfilDisparo}
+            onChange={(e) => setPerfilDisparo(e.target.value)}
+          >
+            <NativeSelectOption value="Todos">Todos</NativeSelectOption>
+            <NativeSelectOption value="Aluno">Aluno</NativeSelectOption>
+            <NativeSelectOption value="Professor">Professor</NativeSelectOption>
+            <NativeSelectOption value="Adm">Adm</NativeSelectOption>
+          </NativeSelect>
+        </div>
+
+        <input
+          type="submit"
+          value={labelSubmit}
+          className="button-dia-dashboard-check w-full! p-3!"
+        />
+      </form>
+    );
+  }
+
   function propriedadesScreen(): ReactNode {
     if (propriedadesNotificacao === "editar") {
-      return (
-        <form className="flex flex-col gap-4 p-8 py-0 text-sm!">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="titulo-notificacao">Titulo da notificação</label>
-            <Input
-              placeholder="Escreva o titulo"
-              id="titulo-notificacao"
-              value={tituloDigitado}
-              onChange={(e) => setTituloDigitado(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="conteudo-notificacao">
-              Conteúdo da notificação
-            </label>
-            <Input
-              required
-              placeholder="Escreva o conteúdo"
-              id="conteudo-notificacao"
-              value={conteudoDigitado}
-              onChange={(e) => setConteudoDigitado(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2 mb-4">
-            <label htmlFor="permissao-usuario" className="text-xs sm:text-sm">
-              Perfil do disparo
-            </label>
-            <NativeSelect
-              id="permissao-usuario"
-              className="w-full h-8 sm:h-9 px-2.5 sm:px-3 text-xs sm:text-sm"
-              value={perfilDisparo}
-              onChange={(e) => setPerfilDisparo(e.target.value)}
-            >
-              <NativeSelectOption value="Todos">Todos</NativeSelectOption>
-              <NativeSelectOption value="Aluno">Aluno</NativeSelectOption>
-              <NativeSelectOption value="Professor">
-                Professor
-              </NativeSelectOption>
-              <NativeSelectOption value="Adm">Adm</NativeSelectOption>
-            </NativeSelect>
-          </div>
-
-          {tituloDigitado && conteudoDigitado ? (
-            <input
-              type="submit"
-              value="Atualizar conteúdo"
-              className="button-dia-dashboard-check w-full! max-[900px]:w-full! p-3!"
-            />
-          ) : (
-            <input
-              type="submit"
-              value="Salvar conteúdo"
-              className="button-dia-dashboard-check w-full! max-[900px]:w-full! p-3!"
-            />
-          )}
-        </form>
+      return renderFormNotificacao(
+        tituloDigitado && conteudoDigitado
+          ? "Atualizar conteúdo"
+          : "Salvar conteúdo",
       );
     } else if (propriedadesNotificacao === "disparar") {
       return (
-        <div className="flex flex-col gap-4 p-8 py-0">
-          <h2>Disparar</h2>
+        <div className="flex flex-col gap-4 px-4 sm:px-6 lg:px-8 pb-6">
+          <h2 className="text-sm sm:text-base">Disparar</h2>
         </div>
       );
     } else if (propriedadesNotificacao === "excluir") {
       return (
-        <div className="flex flex-col gap-4 p-8 py-0 h-[60%] justify-center">
-          <h2 className="text-center">Dejsa deletar?</h2>
-          <p className="text-center">Confirme a exlusão abaixo</p>
+        <div className="flex flex-col gap-4 px-4 sm:px-6 lg:px-8 py-6 justify-center">
+          <h2 className="text-center text-sm sm:text-base">Dejsa deletar?</h2>
+          <p className="text-center text-xs sm:text-sm">
+            Confirme a exlusão abaixo
+          </p>
 
-          <div className="flex flex-col gap-4">
-            <button className="w-full p-3 text-center border rounded-lg text-sm cursor-pointer transition-colors duration-300 bg-red-600 hover:bg-(--background-page)">
+          <div className="flex flex-col gap-3 sm:gap-4">
+            <button className="w-full p-3 text-center border rounded-lg text-xs sm:text-sm cursor-pointer transition-colors duration-300 bg-red-600 hover:bg-(--background-page)">
               Excluir
             </button>
-            <button className="w-full p-3 text-center border rounded-lg text-sm cursor-pointer transition-colors duration-300 hover:bg-gray-600 hover:text-black">
+            <button className="w-full p-3 text-center border rounded-lg text-xs sm:text-sm cursor-pointer transition-colors duration-300 hover:bg-gray-600 hover:text-black">
               Cancelar
             </button>
           </div>
         </div>
       );
     } else {
-      return (
-        <form className="flex flex-col gap-4 p-8 py-0 text-sm!">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="titulo-notificacao">Titulo da notificação</label>
-            <Input
-              placeholder="Escreva o titulo"
-              id="titulo-notificacao"
-              value={tituloDigitado}
-              onChange={(e) => setTituloDigitado(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="conteudo-notificacao">
-              Conteúdo da notificação
-            </label>
-            <Input
-              required
-              placeholder="Escreva o conteúdo"
-              id="conteudo-notificacao"
-              value={conteudoDigitado}
-              onChange={(e) => setConteudoDigitado(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2 mb-4">
-            <label htmlFor="permissao-usuario" className="text-xs sm:text-sm">
-              Perfil do disparo
-            </label>
-            <NativeSelect
-              id="permissao-usuario"
-              className="w-full h-8 sm:h-9 px-2.5 sm:px-3 text-xs sm:text-sm"
-              value={perfilDisparo}
-              onChange={(e) => setPerfilDisparo(e.target.value)}
-            >
-              <NativeSelectOption value="Todos">Todos</NativeSelectOption>
-              <NativeSelectOption value="Aluno">Aluno</NativeSelectOption>
-              <NativeSelectOption value="Professor">
-                Professor
-              </NativeSelectOption>
-              <NativeSelectOption value="Adm">Adm</NativeSelectOption>
-            </NativeSelect>
-          </div>
-
-          {tituloDigitado && conteudoDigitado ? (
-            <input
-              type="submit"
-              value="Atualizar conteúdo"
-              className="button-dia-dashboard-check w-full! max-[900px]:w-full! p-3!"
-            />
-          ) : (
-            <input
-              type="submit"
-              value="Salvar conteúdo"
-              className="button-dia-dashboard-check w-full! max-[900px]:w-full! p-3!"
-            />
-          )}
-        </form>
+      return renderFormNotificacao(
+        tituloDigitado && conteudoDigitado
+          ? "Atualizar conteúdo"
+          : "Salvar conteúdo",
       );
     }
   }
 
+  const hasSelection = checkNotifySelected().length > 0;
+
   return (
-    <div className="p-8 flex w-full h-screen justify-center">
-      <div className="flex gap-4 max-w-332">
-        <div className="relative w-full border rounded-lg overflow-auto">
-          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-            <h2 className="text-lg text-gray-300!">Propriedades</h2>
+    <div className="p-3 pb-24 sm:p-6 lg:p-8 flex w-full min-h-dvh lg:h-screen justify-center">
+      <div className="flex flex-col-reverse lg:flex-row gap-4 w-full max-w-[1328px] min-w-0">
+        {/* Coluna 1: Propriedades */}
+        <section className="relative w-full lg:flex-1 lg:min-h-0 border rounded-lg overflow-y-auto min-w-0 shrink-0 lg:shrink">
+          <div className="bg-(--background-page) sticky p-4 sm:p-6 lg:p-8 top-0 z-10 w-full flex flex-col gap-4">
+            <h2 className="text-base sm:text-lg text-gray-300!">
+              Propriedades
+            </h2>
           </div>
 
           {propriedadesScreen()}
-        </div>
+        </section>
 
-        <div className="relative overflow-y-auto w-full border rounded-lg">
-          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-            <h2 className="text-lg text-gray-300!">Histórico</h2>
+        {/* Coluna 2: Histórico */}
+        <section className="relative w-full lg:flex-1 lg:min-h-0 border rounded-lg overflow-y-auto min-w-0 shrink-0 lg:shrink">
+          <div className="bg-(--background-page) sticky p-4 sm:p-6 lg:p-8 top-0 z-10 w-full flex flex-col gap-3 sm:gap-4">
+            <h2 className="text-base sm:text-lg text-gray-300!">Histórico</h2>
 
             {/* Header do histórico */}
-            <div
-              className="notify-opt flex flex-col sm:flex-row max-[900px]:flex-col gap-2! sm:gap-4 w-full"
-              style={
-                checkNotifySelected()[0]
-                  ? { display: "flex" }
-                  : { display: "none" }
-              }
-            >
-              {checkNotifySelected().length <= 1 ? (
+            {hasSelection && (
+              <div className="notify-opt flex flex-col min-[640px]:flex-row gap-2 sm:gap-3 w-full">
+                {checkNotifySelected().length <= 1 && (
+                  <button
+                    className="button-dia-dashboard-check w-full! min-[640px]:w-auto! min-[640px]:min-w-0! min-[640px]:flex-1 p-2.5! text-xs!"
+                    onClick={editarHandler}
+                  >
+                    Editar
+                  </button>
+                )}
+
                 <button
-                  className="button-dia-dashboard-check max-[900px]:w-full! p-2.5! text-xs!"
-                  onClick={editarHandler}
+                  className="button-horario-dashboard w-full! min-[640px]:w-auto! min-[640px]:flex-1 hover:bg-(--bg-button-dark)! border-(--bg-button-dark)! hover:text-white! bg-(--background-page)!
+                  p-2.5! text-xs!"
+                  onClick={dispararHandler}
                 >
-                  Editar
+                  Disparar
                 </button>
-              ) : (
-                <></>
-              )}
 
-              <button
-                className="button-horario-dashboard max-[900px]:w-full! hover:bg-(--bg-button-dark)! border-(--bg-button-dark)! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
-                onClick={dispararHandler}
-              >
-                Disparar
-              </button>
-
-              <button
-                className="button-horario-dashboard max-[900px]:w-full! hover:font-semibold! hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
-                onClick={excluirHandler}
-              >
-                Excluir
-              </button>
-            </div>
+                <button
+                  className="button-horario-dashboard w-full! min-[640px]:w-auto! min-[640px]:flex-1 hover:font-semibold! hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-(--background-page)! p-2.5! text-xs!"
+                  onClick={excluirHandler}
+                >
+                  Excluir
+                </button>
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-col gap-4 p-8 py-0">
+          <div className="flex flex-col gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 pb-6 min-w-0">
             {notifyListHistory.map((item, index) => (
               <div
                 key={index}
+                className="min-w-0"
                 onClick={() => {
                   selectNotifyHistory(index);
                   setTituloDigitado("");
@@ -316,24 +266,27 @@ export default function NotificacaoScreen(): ReactNode {
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="relative w-full border rounded-lg overflow-auto">
-          <div className="bg-(--background-page) sticky p-8 top-0 w-full flex flex-col gap-4">
-            <h2 className="text-lg text-gray-300!">Recebidas</h2>
+        {/* Coluna 3: Recebidas */}
+        <section className="relative w-full lg:flex-1 lg:min-h-0 border rounded-lg overflow-y-auto min-w-0 shrink-0 lg:shrink">
+          <div className="bg-(--background-page) sticky p-4 sm:p-6 lg:p-8 top-0 z-10 w-full flex flex-col gap-4">
+            <h2 className="text-base sm:text-lg text-gray-300!">Recebidas</h2>
           </div>
 
-          <div className="flex flex-col gap-4 p-8 py-0">
+          <div className="flex flex-col gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 pt-2 pb-6 min-w-0">
             {notifyList.map((item, index) => (
-              <CardNotificacao
-                hoverSelect={false}
-                titulo={item.titulo}
-                descricao={item.descricao}
-                itemSelecionado={item.selecionado}
-              />
+              <div key={index} className="min-w-0">
+                <CardNotificacao
+                  hoverSelect={false}
+                  titulo={item.titulo}
+                  descricao={item.descricao}
+                  itemSelecionado={item.selecionado}
+                />
+              </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

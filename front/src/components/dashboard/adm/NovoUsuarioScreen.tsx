@@ -469,7 +469,10 @@ export function NovoUsuarioScreen({
           <p className="text-left text-[var(--text-desc)] text-xs sm:text-sm mb-3 sm:mb-6 max-w-full max-[900px]:max-w-full md:max-w-[65%]">
             Gerencie os usuários e permissões. As origens dos alunos e
             categorias são configuradas em{" "}
-            <a href={pathUrl ?? "/dashboard/categoria"} className="font-bold">
+            <a
+              href={pathUrl ?? "/dashboard/adm/categoria"}
+              className="font-bold"
+            >
               Categoria e Origem
             </a>
             .
