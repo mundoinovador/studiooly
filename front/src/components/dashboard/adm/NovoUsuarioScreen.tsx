@@ -619,15 +619,15 @@ export function NovoUsuarioScreen({
                 <button
                   type="submit"
                   form="novo-usuario-form"
-                  className="button-dia-dashboard-check max-[900px]:w-full! lg:w-auto! p-3"
+                  className="button-dia-dashboard-check max-[900px]:w-full! lg:w-auto!"
                 >
-                  {editingId ? "Salvar alterações" : "Salvar usuário"}
+                  {editingId ? "Salvar" : "Salvar"}
                 </button>
 
                 <button
                   type="button"
                   onClick={handleExcluir}
-                  className="button-horario-dashboard max-[900px]:w-full! lg:w-auto! hover:font-semibold! p-3 hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-[var(--background-page)]!"
+                  className="button-horario-dashboard max-[900px]:w-full! lg:w-auto! hover:font-semibold! p-3 hover:bg-[#f22416]! hover:border-[#f22416]! hover:text-white! bg-(--background-page)!"
                 >
                   Excluir
                 </button>
@@ -635,7 +635,7 @@ export function NovoUsuarioScreen({
                 <button
                   type="button"
                   onClick={handleCancelar}
-                  className="button-horario-dashboard max-[900px]:w-full! lg:w-auto! p-3 hover:bg-[var(--bg-button-dark)]! hover:border-[var(--bg-button-dark)]! hover:text-white! bg-[var(--background-page)]!"
+                  className="button-horario-dashboard max-[900px]:w-full! lg:w-auto! p-3 hover:bg-(--bg-button-dark)! hover:border-(--bg-button-dark)! hover:text-white! bg-(--background-page)!"
                 >
                   Cancelar
                 </button>

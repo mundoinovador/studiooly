@@ -325,13 +325,12 @@ export default function NotificacaoScreen(): ReactNode {
 
           <div className="flex flex-col gap-4 p-8 py-0">
             {notifyList.map((item, index) => (
-              <div key={index} onClick={() => selectNotify(index)}>
-                <CardNotificacao
-                  titulo={item.titulo}
-                  descricao={item.descricao}
-                  itemSelecionado={item.selecionado}
-                />
-              </div>
+              <CardNotificacao
+                hoverSelect={false}
+                titulo={item.titulo}
+                descricao={item.descricao}
+                itemSelecionado={item.selecionado}
+              />
             ))}
           </div>
         </div>

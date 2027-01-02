@@ -4,14 +4,16 @@ export default function CardNotificacao({
   titulo,
   descricao,
   itemSelecionado,
+  hoverSelect,
 }: {
   titulo: string;
   descricao: string;
   itemSelecionado: boolean;
+  hoverSelect?: boolean;
 }): ReactNode {
   return (
     <div
-      className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer transition-colors duration-300 hover:bg-orange-950"
+      className={`flex flex-col gap-2 p-4 border rounded-lg cursor-pointer duration-300 ${!hoverSelect?.valueOf ? "transition-colors hover:bg-orange-950" : "transition-transform hover:scale-[1.05]"}`}
       style={
         itemSelecionado
           ? { background: "#441306", border: "1px solid #f22416" }
