@@ -215,3 +215,30 @@ body {
     @apply font-sans;
   }
 }
+
+:root,
+[data-theme="light"] {
+  --background-page: #f7f4ef;
+  --border-input-light: #7c4805;
+  --text-dark: #1c1917;
+  --bg-button-dark: #292524;
+  /* Opcional: sobrescrever tokens do shadcn */
+  --background: var(--background-page);
+}
+
+[data-theme="dark"] {
+  --background-page: #080808;
+  --text-color-primary: #f1f1f1;
+  --border-input-light: #c0c0c0;
+  --text-desc: #e2cda5;
+  --bg-button-dark: #f68b00;
+  --text-dark: #0d0d0d;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+}
+
+/* Detalhes pontuais do seu jeito sem mexer no resto do shadcn */
+[data-theme="light"] .alert-dialog-custom {
+  box-shadow: 0 12px 30px rgba(124, 72, 5, 0.14);
+}

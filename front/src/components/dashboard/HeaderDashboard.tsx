@@ -11,6 +11,7 @@ import { NovaAula } from "./adm/desktop/NovaAula.tsx";
 import { RecuperarSenha } from "@/components/dashboard/adm/desktop/RecuperarSenha.tsx";
 import { NovoUsuario } from "@/components/dashboard/adm/desktop/NovoUsuario.tsx";
 import { CategoriasOrigem } from "@/components/dashboard/adm/desktop/CategoriasOrigem.tsx";
+import { ThemeToggleButton } from "./ThemeToggleButton.tsx";
 
 type HeaderItem = {
   btn: boolean;
@@ -36,7 +37,7 @@ function HeaderDashboard(): ReactNode {
       {
         btn: false,
         nome: "Aulas confirmadas",
-        link: "/dashboard/informacoes",
+        link: "/dashboard/student/confirmados",
         blank: false,
       },
       {
@@ -299,16 +300,20 @@ function HeaderDashboard(): ReactNode {
           )}
         </div>
 
-        <button
-          type="button"
-          className="submit-auth w-full max-w-40 md:text-xs! md:max-w-26 lg:max-w-40 md:px-0 lg:px-6 px-6 text-center"
-          onClick={() => {
-            setOpen(false);
-            signout();
-          }}
-        >
-          Desconectar
-        </button>
+        <div className="flex gap-3">
+          <ThemeToggleButton />
+
+          <button
+            type="button"
+            className="submit-auth w-full max-w-40 md:text-xs! md:max-w-26 lg:max-w-30 md:px-0 lg:px-6 px-6 text-center"
+            onClick={() => {
+              setOpen(false);
+              signout();
+            }}
+          >
+            Desconectar
+          </button>
+        </div>
       </nav>
 
       {/* Hamburger */}

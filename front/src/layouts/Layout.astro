@@ -7,6 +7,14 @@ import "@styles/global.css"
 	<head>
 		<meta charset="utf-8" />
 		<title>Astro Basics</title>
+		<script is:inline>
+			(function () {
+				const saved = localStorage.getItem("theme");
+				const theme = saved === "light" || saved === "dark" ? saved : "light";
+				document.documentElement.dataset.theme = theme;
+				document.documentElement.classList.toggle("dark", theme === "dark");
+			})();
+		</script>
 	</head>
 	<body class="dark">
 		<slot />
